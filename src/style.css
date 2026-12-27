@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+  --bg: #edf1ef; --panel: #fafcfb; --ink: #13201d; --soft: #52635e; --line: #cbd5d1;
+  --accent: #0b6b5d; --on-accent: #fff;
+  --pass: #17734a; --warn: #8a5a00; --fail: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1614; --panel: #17201d; --ink: #e6eeeb; --soft: #9db0aa; --line: #2d3a36;
+    --accent: #5fd0ba; --on-accent: #06231e;
+    --pass: #63d39b; --warn: #f0b64b; --fail: #ff8f85;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; display: grid; gap: 2.25rem; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 .75rem; }
+h2 { font-size: 1.05rem; margin: 0; }
+p { margin: 0; max-width: 62ch; }
+section { display: grid; gap: .75rem; }
+.account { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+#summary, footer, .matters { color: var(--soft); }
+button, .button {
+  font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+button:hover, .button:hover { border-color: var(--accent); }
+button.main, .button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* The checks hang on one wire. Each lamp lights as the signal gets that far. */
+#checks { list-style: none; margin: 0; padding: 0; }
+#checks li { position: relative; padding: 0 0 1.35rem 2.4rem; }
+#checks li::before { content: ''; position: absolute; left: .6rem; top: .8rem; bottom: -.8rem; width: 2px; background: var(--line); }
+#checks li:last-child::before { display: none; }
+#checks li::after {
+  content: ''; position: absolute; left: 0; top: .1rem; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line);
+}
+#checks li[data-state=running]::after { border-color: var(--accent); border-top-color: transparent; animation: turn .8s linear infinite; }
+#checks li[data-state=pass]::after { background: var(--pass); border-color: var(--pass); }
+#checks li[data-state=pass]::before { background: var(--pass); }
+#checks li[data-state=warn]::after { background: linear-gradient(90deg, var(--warn) 50%, var(--bg) 50%); border-color: var(--warn); }
+#checks li[data-state=fail]::after { border-color: var(--fail); border-width: 6px; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.title { display: flex; justify-content: space-between; gap: 1rem; font-weight: 650; }
+.verdict { white-space: nowrap; }
+[data-state=pass] .verdict { color: var(--pass); }
+[data-state=warn] .verdict { color: var(--warn); }
+[data-state=fail] .verdict { color: var(--fail); }
+[data-state=skip] .verdict { color: var(--soft); }
+.detail { overflow-wrap: anywhere; }
+.meta { font: .85rem/1.5 ui-monospace, monospace; color: var(--soft); overflow-wrap: anywhere; }
+#changes { border-left: 4px solid var(--warn); background: var(--panel); padding: .75rem 1rem; }
+footer { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { #checks li[data-state=running]::after { animation: none; } }

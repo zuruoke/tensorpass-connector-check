@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seven short requests that show whether an AI account works properly through AI Connect.">
+<title>Connector Check for AI Connect</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%230b6b5d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Connector Check</h1>
+    <p>Does your AI account really work on sites that use AI Connect? This sends seven short requests through it and shows what a visitor would get.</p>
+  </header>
+
+  <section class="account" aria-labelledby="account-title">
+    <h2 id="account-title">Account</h2>
+    <p id="status" role="status"></p>
+    <div id="actions" class="row"></div>
+  </section>
+
+  <section aria-labelledby="checks-title">
+    <div class="head"><h2 id="checks-title">Checks</h2><p id="summary" role="status"></p></div>
+    <div id="changes" hidden></div>
+    <ol id="checks"></ol>
+    <div class="row" id="after" hidden>
+      <button type="button" id="copy">Copy report</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="sim-title">
+    <h2 id="sim-title">No account to hand?</h2>
+    <p>Run the same checks on a made-up account. Nothing is sent anywhere.</p>
+    <div class="row">
+      <button type="button" data-sim="healthy">Healthy account</button>
+      <button type="button" data-sim="broken">Account with a broken cut-off</button>
+      <button type="button" data-sim="limit">Account out of its limit</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Results stay in this browser. An independent project, not made by TensorPass.</p>
+  </footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
