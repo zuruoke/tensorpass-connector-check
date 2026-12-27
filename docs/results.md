@@ -40,4 +40,4 @@ This is one account and one model that answered. It says nothing about AI Wallet
 
 ## Earlier try: Gemma
 
-0 of 7 passed, 1 failed, 6 skipped. "Plain answer" failed after 516 ms with `OpenRouter: Provider returned error` (`account_limit`). The same account answered on another model minutes later, so the free model was probably busy. We did not see the provider's full error, so that is a guess.
+0 of 7 passed, 1 failed, 6 skipped. "Plain answer" failed after 516 ms with `OpenRouter: Provider returned error` (`account_limit`). The same account answered on another model minutes later, so the free model was probably busy. We did not see the provider's full error, so that is a guess. It looks like the case in [tensorpass/aiconnect#1617](https://github.com/tensorpass/aiconnect/issues/1617), reported by someone else the day before: a busy free model is labelled as the visitor's own limit.

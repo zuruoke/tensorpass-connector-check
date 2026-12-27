@@ -1,5 +1,9 @@
 # Connector Check
 
+[![test](https://github.com/zuruoke/tensorpass-connector-check/actions/workflows/test.yml/badge.svg)](https://github.com/zuruoke/tensorpass-connector-check/actions/workflows/test.yml)
+
+**[Try it live](https://zuruoke.github.io/tensorpass-connector-check/)**. The simulated accounts need no sign-in.
+
 **Does an AI account really work through [AI Connect](https://github.com/tensorpass/aiconnect)?**
 
 AI Connect lets a website answer with the visitor's own ChatGPT, Claude or Gemini account. Each of those accounts can change its API without warning. When one does, the visitor finds out first, on their own allowance.
@@ -42,6 +46,8 @@ cp .env.example .env.local
 No OpenRouter credit? Put a free model that supports tools in `.env.local`, such as `VITE_OPENROUTER_MODEL=google/gemma-4-31b-it:free`. Free models have [daily limits](https://openrouter.ai/docs/api-reference/limits).
 
 ## Real runs
+
+![A real run on a free OpenRouter model: seven of seven checks passed](docs/real-run.png)
 
 Two full runs on a real OpenRouter account passed all seven checks on a free model. See [docs/results.md](docs/results.md) for both, and for one that stopped early.
 
